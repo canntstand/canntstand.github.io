@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Роман Фролов: технические статьи</title>
+<meta name="claude:search" content="Сайт-портфолио Романа Фролова со списком технических статей о DevOps и системном администрировании. Статьи можно искать и фильтровать по темам. Есть контакты для сотрудничества.">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#131316;--card:#1c1c21;--ink:#f3f2f5;--mute:#a3a2ad;--line:#303039;--accent:#9d9cf0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif}
+body::before{content:"";position:absolute;inset:0 0 auto;height:640px;z-index:-1;background:linear-gradient(transparent 55%,var(--bg)),radial-gradient(ellipse at 50% 0,#9d9cf022,transparent 70%),linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,#ffffff0a 1px,transparent 1px) 0 0/44px 44px}
+main{max-width:62rem;margin:auto;padding:4rem 1.25rem}
+header{text-align:center}
+.pill{display:inline-block;margin-bottom:1.5rem;padding:.3rem 1rem;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--mute);font-size:.85rem}
+h1{font-size:clamp(2.6rem,9vw,5rem);line-height:1.05;letter-spacing:-.02em;margin:0}
+.hand{font:700 clamp(2rem,7vw,3.6rem)/1.2 Caveat,cursive;color:var(--accent);margin:.25rem auto 1rem}
+.hand span{background:linear-gradient(transparent 62%,#9d9cf040 62% 90%,transparent 90%);padding:0 .4rem}
+h2{font-size:1.1rem;line-height:1.35;margin:0}
+p{margin:0 auto;max-width:36rem}
+header>p:not(.hand){color:var(--mute)}
+a{color:var(--accent)}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:2rem}
+nav a,button{border:1px solid var(--line);border-radius:99px;padding:.5rem 1.1rem;color:var(--ink);text-decoration:none;font:inherit;background:transparent;cursor:pointer}
+nav a:first-child{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+nav a:hover,button:hover{border-color:var(--accent)}
+.tools{margin:4rem 0 1rem}
+input{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;margin-bottom:.75rem}
+button{padding:.3rem .9rem;margin:0 .4rem .5rem 0;font-size:.9rem}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr));gap:1rem}
+li{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:1.25rem;padding:1.25rem;background:var(--card);border:1px solid var(--line);border-radius:18px}
+li:hover,li:focus-within{border-color:var(--accent)}
+li h2 a{color:var(--ink);text-decoration:none}
+li h2 a::after{content:"";position:absolute;inset:0}
+.m{color:var(--mute);font-size:.85rem}
+.meta{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+footer{margin-top:4rem;text-align:center}
+ul{grid-template-columns:minmax(0,1fr)}
+@media(min-width:40rem){ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:60rem){ul{grid-template-columns:repeat(3,minmax(0,1fr))}li:first-child{grid-column:span 2}}
+li:first-child h2{font-size:clamp(1.15rem,3vw,1.6rem)}
+h2,a{overflow-wrap:anywhere}
+input{min-width:0}
+@media(max-width:34rem){main{padding-top:2.5rem}.tools{margin-top:2.5rem}}
+@media(prefers-reduced-motion:no-preference){
+header>*{animation:up .6s ease both}
+header>:nth-child(2){animation-delay:.08s}header>:nth-child(3){animation-delay:.16s}header>:nth-child(4){animation-delay:.24s}header>:nth-child(5){animation-delay:.32s}
+.hand span{background-repeat:no-repeat;animation:mark .7s .6s ease both}
+li{animation:up .45s ease backwards;transition:translate .2s,border-color .2s}
+li:hover{translate:0 -3px}
+nav a,button{transition:background-color .2s,border-color .2s,color .2s,scale .15s}
+nav a:active,button:active{scale:.96}
+}
+#count{margin:0}
+.hand,h1,h2{text-wrap:balance}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+@keyframes mark{from{background-size:0 100%}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="pill">14 статей на Хабре</div>
+<h1>Роман Фролов</h1>
+<p class="hand"><span>пишу о серверах и DevOps</span></p>
+<p>Системный администратор и DevOps-инженер. Разбираю инфраструктуру и автоматизацию на практике, в том числе в статьях для IT-компаний.</p>
+<nav><a href="https://habr.com/ru/users/ITsuperiorRF/" target="_blank" rel="noopener">Хабр</a><a href="https://github.com/canntstand" target="_blank" rel="noopener">GitHub</a><a href="https://gitlab.com/canntstand" target="_blank" rel="noopener">GitLab</a><a href="https://t.me/my_tech_notes" target="_blank" rel="noopener">Telegram-канал</a></nav>
+</header>
+<section class="tools" aria-label="Поиск статей">
+<input id="q" type="search" placeholder="Найти статью по названию" aria-label="Найти статью по названию">
+<div id="tags"></div>
+<p class="m" id="count" aria-live="polite"></p>
+</section>
+<ul id="list"></ul>
+<footer>
+<h2>Нужна статья или помощь с инфраструктурой?</h2>
+<p>Напишите в Telegram <a href="https://t.me/canntstand" target="_blank" rel="noopener">@canntstand</a> или на <a href="mailto:mail@romanfrolov.ru">mail@romanfrolov.ru</a>.</p>
+</footer>
+</main>
+<script>
+// Новая статья = новая строка: [дата, минуты, тема, название, ссылка]
+const T="https://habr.com/ru/companies/timeweb/articles/",H="https://habr.com/ru/articles/";
+const A=[
+["2026-12-01",7,"Администрирование","NUT для домашнего сервера: подключаем ИБП и настраиваем отложенное выключение",T+"1110926/"],
+["2026-11-18",19,"DevOps","Строим систему мониторинга, сбора логов и алертинга для домашней инфраструктуры с несколькими серверами",T+"1106826/"],
+["2026-11-09",11,"DevOps","Резервное копирование двухуровневой инфраструктуры: от VPS до домашнего сервера и S3",T+"1103488/"],
+["2026-10-28",9,"Инструменты","Как я подключил Hermes Agent к серверам, Obsidian, почте и разделил на Telegram-ботов",T+"1095842/"],
+["2026-10-14",9,"Инструменты","Путь IT‑шника в английский: приложения и инструменты на личном опыте",T+"1090138/"],
+["2026-10-07",28,"Администрирование","Многосегментный Linux-маршрутизатор на Netplan и Nftables: DMZ, SNAT/DNAT, MGMT, диагностика и многое другое",T+"1087788/"],
+["2026-09-23",14,"DevOps","Практический GitHub Actions: полноценный CI/CD для FastAPI + PostgreSQL",T+"1084344/"],
+["2026-08-28",7,"DevOps","PostgreSQL Recovery на пальцах: WAL, base_backup и PITR в Docker-compose",H+"1076002/"],
+["2026-08-27",17,"Инструменты","Рефакторинг моего Obsidian: как я перестроил хранилище после предыдущей статьи",H+"1075372/"],
+["2026-08-27",7,"Администрирование","Linux Capabilities: новый root, объяснения и примеры работы",H+"1075296/"],
+["2026-07-26",17,"Инструменты","2 года в Obsidian: мой workflow, архитектура заметок, плагины и синхронизация",H+"1063080/"],
+["2026-07-17",5,"Администрирование","Habitica self-hosted: полный гайд по развёртыванию, настройке Nginx и docker-compose",H+"1060178/"],
+["2026-07-15",10,"DevOps","ЧАСТЬ 2. Своя self-hosted двухсерверная VPN-архитектура: Gitea, сборка Amnezia, проблемы 7.1.3-arch1-2 и многое другое",H+"1059486/"],
+["2026-07-13",19,"DevOps","Своя self-hosted двухсерверная VPN-архитектура. Подробный путь разработки и ошибки, с которыми вы можете столкнуться",H+"1058580/"]
+];
+const $=id=>document.getElementById(id);
+let tag="Все";
+for(const name of ["Все",...new Set(A.map(a=>a[2]))]){
+  const b=document.createElement("button");
+  b.textContent=name;b.setAttribute("aria-pressed",name===tag);
+  b.onclick=()=>{tag=name;for(const x of $("tags").children)x.setAttribute("aria-pressed",x===b);draw()};
+  $("tags").append(b);
+}
+function draw(){
+  const q=$("q").value.trim().toLowerCase();
+  const found=A.filter(a=>(tag==="Все"||a[2]===tag)&&a[3].toLowerCase().includes(q));
+  $("count").textContent=found.length?"Статей: "+found.length:"Ничего не найдено. Измените запрос или выберите «Все».";
+  $("list").innerHTML=found.map(([d,min,t,title,url],i)=>`<li style="animation-delay:${Math.min(i,8)*40}ms"><h2><a href="${url}" target="_blank" rel="noopener">${title}</a></h2><div class="m meta"><span>${t}, ${min} мин</span><span>${new Date(d).toLocaleDateString("ru-RU",{day:"numeric",month:"short",year:"numeric"})}</span></div></li>`).join("");
+}
+$("q").oninput=draw;draw();
+</script>
+</body>
+</html>
