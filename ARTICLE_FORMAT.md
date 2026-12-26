@@ -37,6 +37,19 @@ ID берётся из URL публикации. Пример: статья с I
 
 HTML должен быть статическим: title, description, canonical и Open Graph размещать непосредственно в `<head>`, не добавлять через JavaScript.
 
+## Переменные шаблона
+
+Генератор должен подставлять в `templates/article.html` все перечисленные значения:
+
+- `TITLE`, `DESCRIPTION`;
+- `HABR_URL`, `PAGE_URL`;
+- `COVER_URL`, `COVER_SRC`, `COVER_ALT`, `COVER_MIME`;
+- `DATE_ISO`, `DATE_RU`;
+- `CATEGORY`, `READING_TIME`, `PUBLISHER`;
+- `COVER_CAPTION`, `ACTION_NOTE`, `TAGS_HTML`.
+
+`COVER_MIME` определяется по реальному файлу: `image/png` для PNG или `image/jpeg` для JPEG. Все текстовые значения нужно HTML-экранировать; `TAGS_HTML` формировать только из заранее экранированных тегов, не вставлять исходный HTML из RSS.
+
 ## Метаданные
 
 Назначение URL строго различается:
