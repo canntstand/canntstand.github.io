@@ -37,6 +37,7 @@ li:hover,li:focus-within{border-color:var(--accent)}
 li h2 a{color:var(--ink);text-decoration:none}
 li h2 a::after{content:"";position:absolute;inset:0}
 .m{color:var(--mute);font-size:.85rem}
+.draft .status{color:var(--accent);border:1px solid #9d9cf04d;border-radius:99px;padding:.1rem .5rem;font-size:.78rem}
 .meta{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
 footer{margin-top:4rem;text-align:center}
 ul{grid-template-columns:minmax(0,1fr)}
@@ -81,9 +82,14 @@ nav a:active,button:active{scale:.96}
 </footer>
 </main>
 <script>
-// Новая статья = новая строка: [дата, минуты, тема, название, ссылка]
+// [дата, минуты, тема, название, ссылка]; null в дате и ссылке — статья готовится к публикации.
 const T="https://habr.com/ru/companies/timeweb/articles/",H="https://habr.com/ru/articles/";
 const A=[
+[null,9,"Администрирование","Изучаем и применяем файловые дескрипторы в Linux",null],
+[null,18,"DevOps","Автоматизация HTTPS с Nginx, Certbot и DNS-01",null],
+[null,17,"DevOps","Как я настроил Security CI для self-hosted проекта",null],
+[null,13,"DevOps","Как я выстраиваю безопасность Docker",null],
+[null,null,"Администрирование","Резервное копирование PostgreSQL: обзор инструментов и практические рекомендации",null],
 ["2026-12-01",7,"Администрирование","NUT для домашнего сервера: подключаем ИБП и настраиваем отложенное выключение",T+"1110926/"],
 ["2026-11-18",19,"DevOps","Строим систему мониторинга, сбора логов и алертинга для домашней инфраструктуры с несколькими серверами",T+"1106826/"],
 ["2026-11-09",11,"DevOps","Резервное копирование двухуровневой инфраструктуры: от VPS до домашнего сервера и S3",T+"1103488/"],
@@ -111,7 +117,7 @@ function draw(){
   const q=$("q").value.trim().toLowerCase();
   const found=A.filter(a=>(tag==="Все"||a[2]===tag)&&a[3].toLowerCase().includes(q));
   $("count").textContent=found.length?"Статей: "+found.length:"Ничего не найдено. Измените запрос или выберите «Все».";
-  $("list").innerHTML=found.map(([d,min,t,title,url],i)=>`<li style="animation-delay:${Math.min(i,8)*40}ms"><h2><a href="${url}" target="_blank" rel="noopener">${title}</a></h2><div class="m meta"><span>${t}, ${min} мин</span><span>${new Date(d).toLocaleDateString("ru-RU",{day:"numeric",month:"short",year:"numeric"})}</span></div></li>`).join("");
+  $("list").innerHTML=found.map(([d,min,t,title,url],i)=>`<li class="${url?"":"draft"}" style="animation-delay:${Math.min(i,8)*40}ms"><h2>${url?`<a href="${url}" target="_blank" rel="noopener">${title}</a>`:title}</h2><div class="m meta"><span>${t}${min?`, ${min} мин`:""}</span><span class="${url?"":"status"}">${url?new Date(d).toLocaleDateString("ru-RU",{day:"numeric",month:"short",year:"numeric"}):"Готовится к публикации"}</span></div></li>`).join("");
 }
 $("q").oninput=draw;draw();
 </script>
