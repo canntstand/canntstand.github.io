@@ -140,6 +140,7 @@
 
     input {
       width: 100%;
+      min-width: 0;
       font: inherit;
       color: var(--ink);
       background: var(--card);
@@ -171,7 +172,7 @@
       padding: 0;
       margin: 0;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+      grid-template-columns: minmax(0, 1fr);
       gap: 1rem
     }
 
@@ -228,10 +229,6 @@
       text-align: center
     }
 
-    ul {
-      grid-template-columns: minmax(0, 1fr)
-    }
-
     @media(min-width:40rem) {
       ul {
         grid-template-columns: repeat(2, minmax(0, 1fr))
@@ -255,10 +252,6 @@
     h2,
     a {
       overflow-wrap: anywhere
-    }
-
-    input {
-      min-width: 0
     }
 
     @media(max-width:34rem) {
@@ -367,44 +360,243 @@
     </footer>
   </main>
   <script>
-    // [дата, минуты, тема, название, ссылка]; null в дате и ссылке — статья готовится к публикации.
-    const T = "https://habr.com/ru/companies/timeweb/articles/", H = "https://habr.com/ru/articles/";
-    const A = [
-      [null, 9, "Администрирование", "Изучаем и применяем файловые дескрипторы в Linux", null],
-      [null, 18, "DevOps", "Автоматизация HTTPS с Nginx, Certbot и DNS-01", null],
-      [null, 17, "DevOps", "Как я настроил Security CI для self-hosted проекта", null],
-      [null, 13, "DevOps", "Как я выстраиваю безопасность Docker", null],
-      [null, null, "Администрирование", "Резервное копирование PostgreSQL: обзор инструментов и практические рекомендации", null],
-      ["2026-12-01", 7, "Администрирование", "NUT для домашнего сервера: подключаем ИБП и настраиваем отложенное выключение", T + "1110926/"],
-      ["2026-11-18", 19, "DevOps", "Строим систему мониторинга, сбора логов и алертинга для домашней инфраструктуры с несколькими серверами", T + "1106826/"],
-      ["2026-11-09", 11, "DevOps", "Резервное копирование двухуровневой инфраструктуры: от VPS до домашнего сервера и S3", T + "1103488/"],
-      ["2026-10-28", 9, "Инструменты", "Как я подключил Hermes Agent к серверам, Obsidian, почте и разделил на Telegram-ботов", T + "1095842/"],
-      ["2026-10-14", 9, "Инструменты", "Путь IT‑шника в английский: приложения и инструменты на личном опыте", T + "1090138/"],
-      ["2026-10-07", 28, "Администрирование", "Многосегментный Linux-маршрутизатор на Netplan и Nftables: DMZ, SNAT/DNAT, MGMT, диагностика и многое другое", T + "1087788/"],
-      ["2026-09-23", 14, "DevOps", "Практический GitHub Actions: полноценный CI/CD для FastAPI + PostgreSQL", T + "1084344/"],
-      ["2026-08-28", 7, "DevOps", "PostgreSQL Recovery на пальцах: WAL, base_backup и PITR в Docker-compose", H + "1076002/"],
-      ["2026-08-27", 17, "Инструменты", "Рефакторинг моего Obsidian: как я перестроил хранилище после предыдущей статьи", H + "1075372/"],
-      ["2026-08-27", 7, "Администрирование", "Linux Capabilities: новый root, объяснения и примеры работы", H + "1075296/"],
-      ["2026-07-26", 17, "Инструменты", "2 года в Obsidian: мой workflow, архитектура заметок, плагины и синхронизация", H + "1063080/"],
-      ["2026-07-17", 5, "Администрирование", "Habitica self-hosted: полный гайд по развёртыванию, настройке Nginx и docker-compose", H + "1060178/"],
-      ["2026-07-15", 10, "DevOps", "ЧАСТЬ 2. Своя self-hosted двухсерверная VPN-архитектура: Gitea, сборка Amnezia, проблемы 7.1.3-arch1-2 и многое другое", H + "1059486/"],
-      ["2026-07-13", 19, "DevOps", "Своя self-hosted двухсерверная VPN-архитектура. Подробный путь разработки и ошибки, с которыми вы можете столкнуться", H + "1058580/"]
+    const TIMEWEB_ARTICLES_URL = "https://habr.com/ru/companies/timeweb/articles/";
+    const HABR_ARTICLES_URL = "https://habr.com/ru/articles/";
+
+    const articles = [
+      {
+        date: null,
+        readingTime: 9,
+        category: "Администрирование",
+        title: "Изучаем и применяем файловые дескрипторы в Linux",
+        url: null
+      },
+      {
+        date: null,
+        readingTime: 18,
+        category: "DevOps",
+        title: "Автоматизация HTTPS с Nginx, Certbot и DNS-01",
+        url: null
+      },
+      {
+        date: null,
+        readingTime: 17,
+        category: "DevOps",
+        title: "Как я настроил Security CI для self-hosted проекта",
+        url: null
+      },
+      {
+        date: null,
+        readingTime: 13,
+        category: "DevOps",
+        title: "Как я выстраиваю безопасность Docker",
+        url: null
+      },
+      {
+        date: null,
+        readingTime: null,
+        category: "Администрирование",
+        title: "Резервное копирование PostgreSQL: обзор инструментов и практические рекомендации",
+        url: null
+      },
+      {
+        date: "2026-12-01",
+        readingTime: 7,
+        category: "Администрирование",
+        title: "NUT для домашнего сервера: подключаем ИБП и настраиваем отложенное выключение",
+        url: TIMEWEB_ARTICLES_URL + "1110926/"
+      },
+      {
+        date: "2026-11-18",
+        readingTime: 19,
+        category: "DevOps",
+        title: "Строим систему мониторинга, сбора логов и алертинга для домашней инфраструктуры с несколькими серверами",
+        url: TIMEWEB_ARTICLES_URL + "1106826/"
+      },
+      {
+        date: "2026-11-09",
+        readingTime: 11,
+        category: "DevOps",
+        title: "Резервное копирование двухуровневой инфраструктуры: от VPS до домашнего сервера и S3",
+        url: TIMEWEB_ARTICLES_URL + "1103488/"
+      },
+      {
+        date: "2026-10-28",
+        readingTime: 9,
+        category: "Инструменты",
+        title: "Как я подключил Hermes Agent к серверам, Obsidian, почте и разделил на Telegram-ботов",
+        url: TIMEWEB_ARTICLES_URL + "1095842/"
+      },
+      {
+        date: "2026-10-14",
+        readingTime: 9,
+        category: "Инструменты",
+        title: "Путь IT‑шника в английский: приложения и инструменты на личном опыте",
+        url: TIMEWEB_ARTICLES_URL + "1090138/"
+      },
+      {
+        date: "2026-10-07",
+        readingTime: 28,
+        category: "Администрирование",
+        title: "Многосегментный Linux-маршрутизатор на Netplan и Nftables: DMZ, SNAT/DNAT, MGMT, диагностика и многое другое",
+        url: TIMEWEB_ARTICLES_URL + "1087788/"
+      },
+      {
+        date: "2026-09-23",
+        readingTime: 14,
+        category: "DevOps",
+        title: "Практический GitHub Actions: полноценный CI/CD для FastAPI + PostgreSQL",
+        url: TIMEWEB_ARTICLES_URL + "1084344/"
+      },
+      {
+        date: "2026-08-28",
+        readingTime: 7,
+        category: "DevOps",
+        title: "PostgreSQL Recovery на пальцах: WAL, base_backup и PITR в Docker-compose",
+        url: HABR_ARTICLES_URL + "1076002/"
+      },
+      {
+        date: "2026-08-27",
+        readingTime: 17,
+        category: "Инструменты",
+        title: "Рефакторинг моего Obsidian: как я перестроил хранилище после предыдущей статьи",
+        url: HABR_ARTICLES_URL + "1075372/"
+      },
+      {
+        date: "2026-08-27",
+        readingTime: 7,
+        category: "Администрирование",
+        title: "Linux Capabilities: новый root, объяснения и примеры работы",
+        url: HABR_ARTICLES_URL + "1075296/"
+      },
+      {
+        date: "2026-07-26",
+        readingTime: 17,
+        category: "Инструменты",
+        title: "2 года в Obsidian: мой workflow, архитектура заметок, плагины и синхронизация",
+        url: HABR_ARTICLES_URL + "1063080/"
+      },
+      {
+        date: "2026-07-17",
+        readingTime: 5,
+        category: "Администрирование",
+        title: "Habitica self-hosted: полный гайд по развёртыванию, настройке Nginx и docker-compose",
+        url: HABR_ARTICLES_URL + "1060178/"
+      },
+      {
+        date: "2026-07-15",
+        readingTime: 10,
+        category: "DevOps",
+        title: "ЧАСТЬ 2. Своя self-hosted двухсерверная VPN-архитектура: Gitea, сборка Amnezia, проблемы 7.1.3-arch1-2 и многое другое",
+        url: HABR_ARTICLES_URL + "1059486/"
+      },
+      {
+        date: "2026-07-13",
+        readingTime: 19,
+        category: "DevOps",
+        title: "Своя self-hosted двухсерверная VPN-архитектура. Подробный путь разработки и ошибки, с которыми вы можете столкнуться",
+        url: HABR_ARTICLES_URL + "1058580/"
+      }
     ];
-    const $ = id => document.getElementById(id);
-    let tag = "Все";
-    for (const name of ["Все", ...new Set(A.map(a => a[2]))]) {
-      const b = document.createElement("button");
-      b.textContent = name; b.setAttribute("aria-pressed", name === tag);
-      b.onclick = () => { tag = name; for (const x of $("tags").children) x.setAttribute("aria-pressed", x === b); draw() };
-      $("tags").append(b);
+
+    const searchInput = document.getElementById("q");
+    const categoryFilters = document.getElementById("tags");
+    const articleList = document.getElementById("list");
+    const articleCount = document.getElementById("count");
+
+    let selectedCategory = "Все";
+
+    function renderCategoryFilters() {
+      const categories = ["Все", ...new Set(articles.map(article => article.category))];
+
+      categories.forEach(category => {
+        const button = document.createElement("button");
+        button.textContent = category;
+        button.setAttribute("aria-pressed", category === selectedCategory);
+
+        button.addEventListener("click", () => {
+          selectedCategory = category;
+          updateCategoryFilters();
+          renderArticles();
+        });
+
+        categoryFilters.append(button);
+      });
     }
-    function draw() {
-      const q = $("q").value.trim().toLowerCase();
-      const found = A.filter(a => (tag === "Все" || a[2] === tag) && a[3].toLowerCase().includes(q));
-      $("count").textContent = found.length ? "Статей: " + found.length : "Ничего не найдено. Измените запрос или выберите «Все».";
-      $("list").innerHTML = found.map(([d, min, t, title, url], i) => `<li class="${url ? "" : "draft"}" style="animation-delay:${Math.min(i, 8) * 40}ms"><h2>${url ? `<a href="${url}" target="_blank" rel="noopener">${title}</a>` : title}</h2><div class="m meta"><span>${t}${min ? `, ${min} мин` : ""}</span><span class="${url ? "" : "status"}">${url ? new Date(d).toLocaleDateString("ru-RU", { day: "numeric", month: "short", year: "numeric" }) : "Готовится к публикации"}</span></div></li>`).join("");
+
+    function updateCategoryFilters() {
+      Array.from(categoryFilters.children).forEach(button => {
+        button.setAttribute("aria-pressed", button.textContent === selectedCategory);
+      });
     }
-    $("q").oninput = draw; draw();
+
+    function createArticleCard(article, index) {
+      const card = document.createElement("li");
+      card.className = article.url ? "" : "draft";
+      card.style.animationDelay = `${Math.min(index, 8) * 40}ms`;
+
+      const heading = document.createElement("h2");
+
+      if (article.url) {
+        const link = document.createElement("a");
+        link.href = article.url;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = article.title;
+        heading.append(link);
+      } else {
+        heading.textContent = article.title;
+      }
+
+      const details = document.createElement("div");
+      details.className = "m meta";
+
+      const category = document.createElement("span");
+      category.textContent = article.readingTime
+        ? `${article.category}, ${article.readingTime} мин`
+        : article.category;
+
+      const dateOrStatus = document.createElement("span");
+
+      if (article.url) {
+        dateOrStatus.textContent = new Date(article.date).toLocaleDateString("ru-RU", {
+          day: "numeric",
+          month: "short",
+          year: "numeric"
+        });
+      } else {
+        dateOrStatus.className = "status";
+        dateOrStatus.textContent = "Готовится к публикации";
+      }
+
+      details.append(category, dateOrStatus);
+      card.append(heading, details);
+
+      return card;
+    }
+
+    function renderArticles() {
+      const query = searchInput.value.trim().toLowerCase();
+
+      const visibleArticles = articles.filter(article => {
+        const matchesCategory = selectedCategory === "Все" || article.category === selectedCategory;
+        const matchesSearch = article.title.toLowerCase().includes(query);
+
+        return matchesCategory && matchesSearch;
+      });
+
+      articleCount.textContent = visibleArticles.length
+        ? `Статей: ${visibleArticles.length}`
+        : "Ничего не найдено. Измените запрос или выберите «Все».";
+
+      const cards = visibleArticles.map((article, index) => createArticleCard(article, index));
+      articleList.replaceChildren(...cards);
+    }
+
+    searchInput.addEventListener("input", renderArticles);
+
+    renderCategoryFilters();
+    renderArticles();
   </script>
 </body>
 
