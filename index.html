@@ -202,6 +202,27 @@
       inset: 0
     }
 
+    .card-cover {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      border-radius: 12px
+    }
+
+    .excerpt {
+      max-width: none;
+      margin: -.25rem 0 0;
+      color: var(--mute);
+      font-size: .9rem;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      overflow: hidden
+    }
+
     .m {
       color: var(--mute);
       font-size: .85rem
@@ -402,6 +423,9 @@
         readingTime: 7,
         category: "Администрирование",
         title: "NUT для домашнего сервера: подключаем ИБП и настраиваем отложенное выключение",
+        description: "Как связать NUT, Ubuntu Server и ИБП, чтобы домашний сервер корректно выключался при длительном отключении электричества и автоматически запускался после восстановления питания.",
+        cover: "/assets/covers/1110926.png",
+        pageUrl: "/articles/1110926/",
         url: TIMEWEB_ARTICLES_URL + "1110926/"
       },
       {
@@ -535,11 +559,17 @@
 
       const heading = document.createElement("h2");
 
-      if (article.url) {
+      const destination = article.pageUrl || article.url;
+
+      if (destination) {
         const link = document.createElement("a");
-        link.href = article.url;
-        link.target = "_blank";
-        link.rel = "noopener";
+        link.href = destination;
+
+        if (!article.pageUrl) {
+          link.target = "_blank";
+          link.rel = "noopener";
+        }
+
         link.textContent = article.title;
         heading.append(link);
       } else {
@@ -568,7 +598,27 @@
       }
 
       details.append(category, dateOrStatus);
-      card.append(heading, details);
+
+      if (article.cover) {
+        const cover = document.createElement("img");
+        cover.className = "card-cover";
+        cover.src = article.cover;
+        cover.alt = article.coverAlt || article.title;
+        cover.loading = "lazy";
+        cover.decoding = "async";
+        card.append(cover);
+      }
+
+      card.append(heading);
+
+      if (article.description) {
+        const excerpt = document.createElement("p");
+        excerpt.className = "excerpt";
+        excerpt.textContent = article.description;
+        card.append(excerpt);
+      }
+
+      card.append(details);
 
       return card;
     }
